@@ -1,7 +1,12 @@
+import About from "@/components/About";
+import Skills from "@/components/Skills";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div>thamoj lasitha rukshan</div>
+    <div>
+      <About />
+      <Skills />
+    </div>
   );
 }
