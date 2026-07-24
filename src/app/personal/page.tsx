@@ -1,10 +1,18 @@
+import About from "@/components/About";
+import BuildingIdeas from "@/components/BuildingIdeas";
+import FooterCTA from "@/components/FooterCTA";
+import Hero from "@/components/Hero";
+import ContactSection from "@/components/ontactSection";
+import Projects from "@/components/Projects";
+import ServicesBanner from "@/components/ServicesBanner";
+import Skills from "@/components/Skills";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="text-xl text-white flex gap-10">
-      <p>SLTC</p>
-      <p>lsjjknvfdniknfnknjnj</p>
+    <div>
+      <ContactSection />
+      <FooterCTA />
     </div>
   );
 }

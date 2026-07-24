@@ -1,71 +1,120 @@
+'use client';
+
+import { motion, Variants } from 'framer-motion';
+
+// Skills / Reasons List
+const skillsList = [
+  'Creative & Innovative Thinking',
+  'Clean & Modern Designs',
+  'User-Centered Approach',
+  'Attention to Detail',
+  'Fast Learner & Adaptable',
+  'Quality-Focused Results',
+];
+
+// Framer Motion Animation Variants
+const containerVariants: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: 'easeOut' as const,
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, x: -20 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.4, ease: 'easeOut' as const },
+  },
+};
+
 export default function Skills() {
-  const highlights = [
-    "Creative & Innovative Thinking",
-    "Clean & Modern Designs",
-    "User-Centered Approach",
-    "Attention to Detail",
-    "Fast Learner & Adaptable",
-    "Quality-Focused Results",
-  ];
-
   return (
-    <section className="relative w-full overflow-hidden bg-black text-white py-16 md:py-24 px-6 md:px-12 lg:px-20">
-      {/* Background Ambient Glows */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-blue-600/20 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-900/20 rounded-full blur-[120px] pointer-events-none" />
+    <section className="relative w-full py-16 sm:py-24 px-6 sm:px-12 md:px-16 lg:px-24 bg-[#050508] text-white overflow-hidden">
+      {/* Background Radial Glow Effects */}
+      <div
+        className="absolute top-1/2 -left-20 -translate-y-1/2 w-80 sm:w-[450px] h-80 sm:h-[450px] bg-blue-600/15 blur-[120px] rounded-full pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -top-10 right-0 w-80 sm:w-[400px] h-80 sm:h-[400px] bg-blue-500/10 blur-[120px] rounded-full pointer-events-none"
+        aria-hidden="true"
+      />
 
-      {/* Main Container */}
-      <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        {/* Left Side: Bold Title Statement */}
-        <div className="lg:col-span-6 flex flex-col justify-center">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[1.1]">
-            <span className="text-indigo-400 block">&quot;WHY I</span>
-            <span className="text-indigo-400 block">THINK</span>
-            <span className="text-white block my-1">YOU</span>
-            <span className="text-indigo-400 block">SHOULD</span>
-            <span className="text-white block">HIRE ME&quot;</span>
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-50px' }}
+        className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10"
+      >
+        {/* Left Column: Big Styled Heading */}
+        <motion.div variants={itemVariants} className="lg:col-span-6 space-y-2 sm:space-y-3">
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.15]">
+            <span className="text-blue-500 underline decoration-blue-500/60 underline-offset-8 block">
+              "WHY I
+            </span>
+            <span className="text-blue-500 underline decoration-blue-500/60 underline-offset-8 block">
+              THINK
+            </span>
+            <span className="text-white underline decoration-blue-400/80 underline-offset-8 block mt-1">
+              YOU
+            </span>
+            <span className="text-blue-500 underline decoration-blue-500/60 underline-offset-8 block">
+              SHOULD
+            </span>
+            <span className="text-white underline decoration-blue-400/80 underline-offset-8 block mt-1">
+              HIRE ME"
+            </span>
           </h2>
-        </div>
+        </motion.div>
 
-        {/* Right Side: Bio Paragraph & Bullet Highlights */}
-        <div className="lg:col-span-6 space-y-6">
-          <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-            <strong className="text-white font-bold">&quot;I am </strong>
-            passionate about creating modern, user-focused digital experiences
-            through Graphic Design, Photography, and UI/UX Design. I combine
-            creativity with problem-solving to deliver high-quality work that is
-            both visually appealing and functional. I am always eager to learn
-            new technologies, improve my skills, and turn ideas into impactful
-            results.&quot;
-          </p>
+        {/* Right Column: Paragraph Quote & Skills List */}
+        <div className="lg:col-span-6 space-y-8">
+          {/* Paragraph Text */}
+          <motion.blockquote
+            variants={itemVariants}
+            className="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed font-normal"
+          >
+            "<span className="font-bold text-white">I am</span> passionate about creating modern, user-focused digital
+            experiences through Graphic Design, Photography, and UI/UX Design. I combine creativity with problem-solving to deliver
+            high-quality work that is both visually appealing and functional. I am always eager to learn new technologies, improve my skills,
+            and turn ideas into impactful results."
+          </motion.blockquote>
 
-          {/* Bulleted List */}
-          <ul className="space-y-3 pt-2">
-            {highlights.map((item, index) => (
-              <li
+          {/* Checklist */}
+          <motion.ul variants={containerVariants} className="space-y-3 sm:space-y-4">
+            {skillsList.map((skill, index) => (
+              <motion.li
                 key={index}
-                className="flex items-center space-x-3 text-slate-200 text-sm sm:text-base font-medium"
+                variants={itemVariants}
+                className="flex items-center gap-3 text-sm sm:text-base md:text-lg font-semibold text-gray-200 group cursor-default"
               >
-                {/* Checkmark Icon */}
+                {/* Purple/Blue Check Icon */}
                 <svg
-                  className="w-5 h-5 text-indigo-400 flex-shrink-0"
+                  className="w-5 h-5 text-blue-500 group-hover:scale-125 transition-transform duration-200 flex-shrink-0"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2.5"
                   viewBox="0 0 24 24"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M5 13l4 4L19 7"
-                  />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
-                <span>{item}</span>
-              </li>
+                <span className="group-hover:text-white transition-colors duration-200">
+                  {skill}
+                </span>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
