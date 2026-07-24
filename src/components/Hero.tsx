@@ -40,7 +40,7 @@ export default function Hero() {
           >
             <div className="relative w-64 h-80 sm:w-80 sm:h-96 md:w-[380px] md:h-[450px] lg:w-[420px] lg:h-[500px]">
               <Image
-                src="/hero-portrait.png" // Place your portrait PNG in the /public folder
+                src="/thamoj.png" // Place your portrait PNG in the /public folder
                 alt="Thamoj Lasitha Rukshan"
                 fill
                 priority

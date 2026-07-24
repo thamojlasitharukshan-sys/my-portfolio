@@ -6,6 +6,7 @@ import { motion, Variants } from "framer-motion";
 const services = [
   {
     category: "DESIGN",
+    link: "/design",
     title: "GRAPHIC DESIGN",
     icon: (
       <svg
@@ -100,6 +101,7 @@ export default function ServicesBanner() {
         className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-center relative z-10"
       >
         {services.map((service, index) => (
+          <a href={service.link}>
           <motion.div
             key={index}
             variants={itemVariants}
@@ -119,7 +121,7 @@ export default function ServicesBanner() {
                 {service.title}
               </h3>
             </div>
-          </motion.div>
+          </motion.div></a>
         ))}
       </motion.div>
     </section>

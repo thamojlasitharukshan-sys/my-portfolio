@@ -1,6 +1,7 @@
 import About from "@/components/About";
 import BuildingIdeas from "@/components/BuildingIdeas";
 import Chatbot from "@/components/Chatbot";
+import CustomCursor from "@/components/CustomCursor";
 import FooterCTA from "@/components/FooterCTA";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
@@ -19,6 +20,7 @@ export default function Home() {
       <BuildingIdeas />
       <FooterCTA />
       <Chatbot />
+      <CustomCursor />
     </div>
   );
 }
