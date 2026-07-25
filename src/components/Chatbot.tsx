@@ -1,28 +1,26 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useChat } from '@ai-sdk/react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { MessageSquare, X, Send, Bot } from 'lucide-react';
+import { useState } from "react";
+import { useChat } from "@ai-sdk/react";
+import { motion, AnimatePresence } from "framer-motion";
+import { MessageSquare, X, Send, Bot } from "lucide-react";
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState("");
 
-  // Updated hook destructuring for AI SDK v4+
-  const { messages, append, status } = useChat();
-  const isLoading = status === 'submitted' || status === 'streaming';
+  const { messages, sendMessage, status } = useChat();
+  const isLoading = status === "submitted" || status === "streaming";
 
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!input.trim() || isLoading) return;
 
     const currentInput = input;
-    setInput('');
+    setInput("");
 
-    await append({
-      role: 'user',
-      content: currentInput,
+    await sendMessage({
+      parts: [{ type: "text", text: currentInput }],
     });
   };
 
@@ -35,7 +33,11 @@ export default function Chatbot() {
         onClick={() => setIsOpen(!isOpen)}
         className="w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shadow-lg shadow-blue-600/30 transition-all duration-300"
       >
-        {isOpen ? <X className="w-6 h-6" /> : <MessageSquare className="w-6 h-6" />}
+        {isOpen ? (
+          <X className="w-6 h-6" />
+        ) : (
+          <MessageSquare className="w-6 h-6" />
+        )}
       </motion.button>
 
       {/* Chat Window Popup */}
@@ -54,9 +56,12 @@ export default function Chatbot() {
                   <Bot className="w-4 h-4 text-blue-400" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white">Thamoj's AI Assistant</h3>
+                  <h3 className="text-sm font-semibold text-white">
+                    Thamoj's AI Assistant
+                  </h3>
                   <span className="text-[10px] text-green-400 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Online
+                    <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>{" "}
+                    Online
                   </span>
                 </div>
               </div>
@@ -73,27 +78,28 @@ export default function Chatbot() {
               {messages.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center text-gray-400 space-y-2">
                   <Bot className="w-10 h-10 text-blue-500/50" />
-                  <p className="text-xs">Hi! Ask me anything about Thamoj's design work or background.</p>
+                  <p className="text-xs">
+                    Hi! Ask me anything about Thamoj's design work or
+                    background.
+                  </p>
                 </div>
               ) : (
                 messages.map((m) => (
                   <div
                     key={m.id}
-                    className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                    className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
                   >
                     <div
                       className={`max-w-[80%] rounded-2xl px-4 py-2 text-xs sm:text-sm ${
-                        m.role === 'user'
-                          ? 'bg-blue-600 text-white rounded-br-none'
-                          : 'bg-white/10 text-gray-200 border border-white/5 rounded-bl-none'
+                        m.role === "user"
+                          ? "bg-blue-600 text-white rounded-br-none"
+                          : "bg-white/10 text-gray-200 border border-white/5 rounded-bl-none"
                       }`}
                     >
-                      {/* Extract text from parts array or content string */}
-                      {m.content ||
-                        m.parts
-                          ?.filter((p) => p.type === 'text')
-                          .map((p: any) => p.text)
-                          .join('')}
+                      {m.parts
+                        ?.filter((p) => p.type === "text")
+                        .map((p: any) => p.text)
+                        .join("")}
                     </div>
                   </div>
                 ))
@@ -108,7 +114,10 @@ export default function Chatbot() {
             </div>
 
             {/* Input Form */}
-            <form onSubmit={handleFormSubmit} className="p-3 border-t border-white/10 bg-black/40 flex items-center gap-2">
+            <form
+              onSubmit={handleFormSubmit}
+              className="p-3 border-t border-white/10 bg-black/40 flex items-center gap-2"
+            >
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}

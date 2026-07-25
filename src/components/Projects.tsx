@@ -11,25 +11,25 @@ const projectsData = [
     title: "Event Booking Platform",
     description:
       "A modern platform for discovering events, booking tickets, and managing attendees with a seamless user experience.",
-    image: "/projects/event-booking.png", // Save your screenshot in /public/projects/
+    image: "/Event Booking Platform.png", // Save your screenshot in /public/projects/
     liveUrl: "#",
     githubUrl: "#",
   },
   {
     id: 2,
-    title: "Event Booking Platform",
+    title: "Hotel Booking System",
     description:
-      "A modern platform for discovering events, booking tickets, and managing attendees with a seamless user experience.",
-    image: "/projects/event-booking.png",
+      "An online hotel reservation platform with room availability, booking management, and secure payments.",
+    image: "/Hotel Booking System.png",
     liveUrl: "#",
     githubUrl: "#",
   },
   {
     id: 3,
-    title: "Event Booking Platform",
+    title: "Task Management System",
     description:
-      "A modern platform for discovering events, booking tickets, and managing attendees with a seamless user experience.",
-    image: "/projects/event-booking.png",
+      "A productivity app that helps teams organize tasks, track project progress, and collaborate efficiently.",
+    image: "/Task Management System.png",
     liveUrl: "#",
     githubUrl: "#",
   },
